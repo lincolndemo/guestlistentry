@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import app from '../worker/index.js';
+const page=await (await app.fetch(new Request('https://test.local/'),{})).text();
+for(const c of ['#5d4ff0','#30ffb4','#171833','#dedcf0'])assert.ok(page.includes(c), 'Missing exact MakeFlipbooks colour '+c);
+assert.match(page,/class="logo-main"/);
+assert.match(page,/class="logo-accent"/);
+assert.match(page,/\.logo-main\{fill:var\(--logo-main\)/);
+assert.match(page,/\.logo-accent\{fill:var\(--mint\)/);
+assert.match(page,/\.hero::before/);
+assert.match(page,/--accent:#4e3dde/);
+assert.match(readFileSync('worker/api.js','utf8'),/accent\|\|'#5d4ff0'/);
+assert.match(readFileSync('worker/sw.js','utf8'),/assets\/app-v18\.js/);
+console.log('PASS: exact MakeFlipbooks platform colours, recoloured mark, and new event default.');

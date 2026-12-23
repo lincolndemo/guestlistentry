@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="920" viewBox="0 0 1280 920">
+<rect width="1280" height="920" fill="#f4f6f1"/>
+<text x="66" y="69" fill="#165c44" font-size="16" letter-spacing="4" font-family="DejaVu Sans">GUESTENTRYLIST / BRAND STUDY</text>
+<text x="66" y="134" fill="#14271f" font-family="DejaVu Serif" font-size="45">A welcome, not a checkpoint.</text>
+<text x="68" y="172" fill="#607268" font-family="DejaVu Sans" font-size="18">Three small, clear marks for a service built around frictionless entry.</text>
+<g transform="translate(64 220)">
+<rect width="1152" height="194" rx="15" fill="#fff" stroke="#dce4db"/>
+<rect x="22" y="22" width="150" height="150" rx="23" fill="#165c44"/>
+<g transform="translate(36 36) scale(3.05)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M11 30V8h17v13" stroke="#ffffff" stroke-width="3.3"/><path d="M15 24l5 5 11-12" stroke="#d4f4a1" stroke-width="3.3"/><path d="M8 34h20" stroke="#ffffff" stroke-width="2.4"/></g>
+<text x="196" y="52" font-family="DejaVu Sans" font-size="14" fill="#165c44" letter-spacing="2">01 / THE WELCOME GATE · RECOMMENDED</text>
+<text x="196" y="99" fill="#14271f" font-family="DejaVu Sans" font-size="36" font-weight="bold">GuestEntryList</text>
+<text x="198" y="137" fill="#607268" font-family="DejaVu Sans" font-size="17">An open doorway drawn around an admission check.</text>
+<text x="198" y="160" fill="#607268" font-family="DejaVu Sans" font-size="15">Forest green + a fresh lime accent.</text>
+</g>
+<g transform="translate(64 430)">
+<rect width="1152" height="194" rx="15" fill="#fff" stroke="#dce4db"/>
+<rect x="22" y="22" width="150" height="150" rx="23" fill="#192e45"/>
+<g transform="translate(40 40) scale(2.8)" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 13h28v6c-5 0-5 7 0 7v6H7v-6c5 0 5-7 0-7z"/><path d="M16 22l4 4 8-9" stroke="#eebc73"/></g>
+<text x="196" y="52" font-family="DejaVu Sans" font-size="14" fill="#192e45" letter-spacing="2">02 / THE SMART PASS</text>
+<text x="196" y="99" fill="#14271f" font-family="DejaVu Sans" font-size="36" font-weight="bold">GuestEntryList</text>
+<text x="198" y="137" fill="#607268" font-family="DejaVu Sans" font-size="17">A minimal ticket silhouette, with a deliberate checkmark inside.</text>
+<text x="198" y="160" fill="#607268" font-family="DejaVu Sans" font-size="15">Midnight blue + soft gold.</text>
+</g>
+<g transform="translate(64 640)">
+<rect width="1152" height="194" rx="15" fill="#fff" stroke="#dce4db"/>
+<rect x="22" y="22" width="150" height="150" rx="23" fill="#32264d"/>
+<g transform="translate(40 40) scale(2.8)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9h12v12H7zM26 9h9v9M35 26v9h-9M19 35H7V23" stroke="#fff" stroke-width="3"/><path d="M16 22l6 6 12-14" stroke="#d9c5ff" stroke-width="3.3"/></g>
+<text x="196" y="52" font-family="DejaVu Sans" font-size="14" fill="#32264d" letter-spacing="2">03 / THE ENTRY SIGNAL</text>
+<text x="196" y="99" fill="#14271f" font-family="DejaVu Sans" font-size="36" font-weight="bold">GuestEntryList</text>
+<text x="198" y="137" fill="#607268" font-family="DejaVu Sans" font-size="17">A scan frame resolving into a check, for a technology-first identity.</text>
+<text x="198" y="160" fill="#607268" font-family="DejaVu Sans" font-size="15">Deep purple + lilac.</text>
+</g>
+<text x="66" y="879" fill="#607268" font-family="DejaVu Sans" font-size="14">Visual direction proof. Original vector concepts; trademark clearance not yet performed.</text>
+</svg>

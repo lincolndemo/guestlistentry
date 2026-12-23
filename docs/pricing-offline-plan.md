@@ -1,0 +1,7 @@
+# GuestEntryList: approved per-event plans and offline pilot
+
+Global pricing in USD: Free 25 people/first real event per verified organizer; Essential 150/$9; Plus 500/$19; Pro 2,000/$39; Max 5,000/$79; Enterprise above 5,000 by quotation. No subscription. Guests do not sign in. Free has standard brand, one operator, import, QR/name check-in, basic stats and CSV. Paid adds event branding, team, categories/tables, report. Repeat fictional sandbox available; no paid entitlement or checkout until billing and verified organizer identities exist. Keep pilot private and don't replace existing events or passwords. Paid demo previews the selected plan only.
+
+Offline: explicit download while authorized; cache static shell with service worker, keep minimal roster and queued operations scoped to event/device via IndexedDB; no public pass/token data cache. Check-ins validated locally, replay operation IDs against authoritative backend, surface conflicts and expiration. Same device duplicate prevented; disconnected phones may admit same pass, flag rather than promise prevention. Recheck access on sync; clear cached private data when no longer authorized after expiry. Test API, frontend state, existing admission regression, and actual offline/reconnect as available. Limit claims when physical device testing cannot run.
+
+Root owns pricing module, CSS, packaging and deploy. Client worker owns app integration and offline; API worker owns data migration and server policy. 

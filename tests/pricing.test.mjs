@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
+const ctx=vm.createContext({});
+vm.runInContext(readFileSync('worker/pricing.js','utf8'),ctx);
+const {tiers,markup}=vm.runInContext('({tiers: GUEST_PLANS, markup: pricingMarkup()})',ctx);
+assert.deepEqual(JSON.parse(JSON.stringify(tiers.map(p=>[p.name,p.capacity,p.price]))),[['Free',25,0],['Essential',150,9],['Plus',500,19],['Pro',2000,39],['Max',5000,79],['Enterprise',null,null]]);
+assert.match(markup,/one-time per event/i);
+assert.match(markup,/first real event/i);
+assert.match(markup,/no monthly subscription/i);
+assert.match(markup,/no live checkout/i);
+assert.match(markup,/data-preview-plan="max"/);
+assert.match(markup,/above 5,000/i);
+console.log('PASS: six approved pricing tiers and private pilot disclosure.');

@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+import {readFileSync} from 'node:fs';
+import app from '../worker/index.js';
+const c=vm.createContext({});
+vm.runInContext(readFileSync('worker/marketing.js','utf8'),c);
+const html=vm.runInContext('workflowMarkup()+demoLeadMarkup()+faqMarkup()+closingMarkup()',c);
+for(const term of ['Type individual names','Paste a guest list','Upload Excel or CSV','Personalized passes','Check in and track','Frequently asked questions','What if the internet goes down?'])assert.ok(html.toLowerCase().includes(term.toLowerCase()), 'Missing '+term);
+assert.ok((html.match(/<details/g)||[]).length>=7);
+const f=await app.fetch(new Request('https://test.local/assets/jakarta-latin.woff2'),{});assert.equal(f.status,200);assert.equal(f.headers.get('content-type'),'font/woff2');
+const b=new Uint8Array(await f.arrayBuffer());assert.equal(new TextDecoder().decode(b.slice(0,4)),'wOF2');
+const p=await (await app.fetch(new Request('https://test.local/'),{})).text();assert.match(p,/font-family:Jakarta/);assert.match(p,/id="workflowNav"/);assert.match(p,/id="faqNav"/);
+const q=readFileSync('worker/app.js','utf8');assert.match(q,/workflowMarkup\(\)/);assert.match(q,/faqMarkup\(\)/);assert.match(q,/id="typeguest"/);
+console.log('PASS: exact Jakarta font, three entry methods, steps, FAQs and onboarding controls.');

@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const app=readFileSync('worker/app.js','utf8'), page=readFileSync('worker/page.html','utf8');
+for (const route of ['/api/auth/login','/api/auth/register','/api/auth/setup','/api/auth/reset','/api/auth/me','/api/account/events','/api/admin/overview','/api/admin/invites','/api/feedback']) assert.ok(app.includes(route),'Missing '+route);
+assert.match(app,/X-Guest-Session/);
+assert.match(app,/sessionStorage/);
+assert.match(app,/location.hash='event=/);
+assert.match(app,/current\.mode!=='account'/);
+assert.match(app,/invite.*code/i);
+assert.match(app,/manual.*(deliver|share)|share.*(manually|privately)/i);
+assert.match(app,/Feedback/);
+assert.match(app,/Not connected to billing/);
+assert.match(page,/id="accountNav"/);
+assert.match(page,/id="signoutNav"/);
+assert.match(page,/beta-dashboard/);
+console.log('PASS: beta organizer/admin routes, session handling, account-free event route preservation, design shell.');

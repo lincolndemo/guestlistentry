@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
+const app=readFileSync('worker/app.js','utf8'), page=readFileSync('worker/page.html','utf8');
+for(const x of ['Invitations','/guest-contact','/invitation','marked_sent','not_shared','preferred_channel','navigator.share','Share only with guests expecting this invitation','WhatsApp','SMS / Messages','Copy message','Mark sent','Open next']) assert.ok(app.includes(x),'Missing '+x);
+assert.match(page,/assets\/app-v18\.js/);
+const ctx=vm.createContext({location:{origin:'https://guest.example'},document:{querySelector:()=>null,getElementById:()=>null},sessionStorage:{getItem:()=>''},localStorage:{getItem:()=>null}});
+const main=app.slice(0,app.indexOf("\nensureAccountNav();"));
+vm.runInContext(main,ctx);
+const mapped=JSON.parse(JSON.stringify(vm.runInContext("mapRows([['Name','Phone','Email','Preferred channel'],['Ada','+2348012345678','ada@example.test','SMS']])",ctx)));
+assert.equal(mapped[0].phone,'+2348012345678');assert.equal(mapped[0].email,'ada@example.test');assert.equal(mapped[0].preferred_channel,'sms');
+const message=vm.runInContext("invitationMessage({name:'A & B',pass:'abc'}, {title:'Reception',event_date:'2027-01-01',location:'Lagos'},'Please arrive on time.')",ctx);
+assert.match(message,/A & B/);assert.match(message,/https:\/\/guest.example\/#pass=abc/);assert.match(message,/Please arrive on time/);
+console.log('PASS: invitation routes, demo safety affordances, contact import normalization and personalized pass text.');

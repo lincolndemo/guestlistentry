@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import app from '../worker/index.js';
+const r=await app.fetch(new Request('https://test.local/assets/entrance-campaign-v2.webp'),{});
+assert.equal(r.status,200);
+assert.equal(r.headers.get('content-type'),'image/webp');
+const bytes=new Uint8Array(await r.arrayBuffer());
+assert.equal(new TextDecoder().decode(bytes.slice(0,4)),'RIFF');
+assert.equal(new TextDecoder().decode(bytes.slice(8,12)),'WEBP');
+assert.ok(bytes.length>20000&&bytes.length<450000);
+assert.match(readFileSync('worker/slider.js','utf8'),/src:'entrance'/);
+assert.match(readFileSync('worker/slider.js','utf8'),/Guest checked in/);
+assert.match(readFileSync('worker/page.html','utf8'),/app-v18\.js/);
+assert.match(readFileSync('worker/sw.js','utf8'),/app-v18\.js/);
+console.log('PASS: hero photo binary and MIME, accessible product overlay, versioned offline shell.');

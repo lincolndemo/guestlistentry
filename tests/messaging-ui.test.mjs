@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
+const app=readFileSync('worker/app.js','utf8'),pricing=readFileSync('worker/pricing.js','utf8');
+const ctx=vm.createContext({location:{origin:'https://guest.example'},document:{querySelector:()=>null,getElementById:()=>null},sessionStorage:{getItem:()=>''},localStorage:{getItem:()=>null}});
+vm.runInContext(app.slice(0,app.indexOf("\nensureAccountNav();")),ctx);
+const free=vm.runInContext("messagingAllowanceMarkup({plan:'free',email:{limit:25},whatsapp:{includedCents:0},sms:{enabled:false},addonCents:0,liveSending:false})",ctx);
+assert.match(free,/25 email invitations/i);assert.match(free,/individual/i);assert.match(free,/not connected/i);
+assert.doesNotMatch(free,/WhatsApp allowance: \$0/);
+assert.match(free,/own WhatsApp/i);assert.match(free,/email app/i);
+const paid=vm.runInContext("messagingAllowanceMarkup({plan:'plus',email:{limit:500},whatsapp:{includedCents:200},sms:{enabled:true},addonCents:500,liveSending:false})",ctx);
+assert.match(paid,/500 email invitations/i);assert.match(paid,/\$2\.00/);assert.match(paid,/\$5\.00/);assert.match(paid,/additional prepaid credits/i);
+assert.match(pricing,/messaging.*planned/i);
+assert.deepEqual(JSON.parse(JSON.stringify(vm.runInContext("manualInvitationChannels('free')",ctx))),['whatsapp','email','copy']);
+assert.match(app,/data-share-channel="whatsapp"/);assert.match(app,/data-share-channel="email"/);assert.match(app,/https:\/\/wa\.me\//);
+console.log('PASS messaging allowance display and beta disclosure');
